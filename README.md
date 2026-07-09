@@ -3,11 +3,7 @@
 A modern **Student Management System** built using **C++**, **Crow Framework**, **SQLite**, **HTML**, **CSS**, **JavaScript**, and **CMake**. The application provides a clean web interface for managing student records with secure database storage.
 
 ---
-## 🌐 Live Demo
 
-🚀 **Try the live application here:**
-
-**https://student-management-system-vlx0.onrender.com/**
 
 > **Admin Credentials**
 > - Username: admin
