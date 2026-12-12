@@ -226,11 +226,9 @@ docker run -p 18080:18080 student-management-system
 
 ---
 
-## 🎥 Project Demo
 
-[![Watch Project Demo](images/demo.png)](https://www.linkedin.com/posts/batchu-sri-sujith-46a6b0341_excited-to-share-a-demo-of-my-student-management-ugcPost-7477770582571270144-zMiL/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFW11ZIBfnFIHVe4rt_mBmr9LMnVsH8uIYk)
 
-> 💡 Click the image above to watch the project demo on LinkedIn.
+
 
 ---
 
