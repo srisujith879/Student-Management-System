@@ -34,10 +34,10 @@ A modern **Student Management System** built using **C++**, **Crow Framework**, 
 - Delete Confirmation
 - Dashboard Navigation
 
-### 📊 Reports *(Under Development)*
+### 📊 Reports
 - Total Students
 - Average CGPA
-- Highest CGPA
+- Highest / Lowest CGPA
 - Department-wise Statistics
 
 ---
@@ -99,7 +99,7 @@ StudentManagementSystem/
 │   ├── css/
 │   │   └── style.css
 │   └── js/
-│       └── app.js
+│       └── app.js   (shared helpers + navigation bar)
 │
 ├── students.db
 ├── CMakeLists.txt
@@ -184,6 +184,10 @@ cmake --build .
 ```bash
 ./StudentManagementSystem
 ```
+
+It works from the project folder **or** from `build/` (it finds `templates/` and `static/` itself, and keeps `students.db` in the project folder).
+Requires `libsqlite3-dev` and `libasio-dev` (Ubuntu: `sudo apt install build-essential cmake libsqlite3-dev libasio-dev`).
+An optional console version is also built as `./StudentConsole`.
 
 Open your browser:
 

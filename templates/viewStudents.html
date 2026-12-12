@@ -1,109 +1,77 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>View Students</title>
-
-<link rel="stylesheet" href="/static/css/style.css">
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Students</title>
+    <link rel="stylesheet" href="/static/css/style.css">
 </head>
-
 <body>
+<header id="navbar"></header>
+<div class="page">
+    <div class="table-container">
+        <h1>📋 All Students</h1>
 
-<div class="table-container">
+        <div class="toolbar">
+            <input id="search" type="text" placeholder="Search by roll, name, gender or department..." oninput="filterRows()">
+            <span class="badge">Showing <span id="count">0</span> of <span id="total">0</span></span>
+        </div>
 
-<h1>All Students</h1>
-
-<input
-id="search"
-type="text"
-placeholder="Search by Name or Department..."
-onkeyup="searchStudent()">
-
-<br><br>
-
-<h3>Total Students : <span id="count">0</span></h3>
-
-<br>
-
-<table id="studentTable">
-
-<thead>
-
-<tr>
-
-<th>Roll</th>
-<th>Name</th>
-<th>Age</th>
-<th>Gender</th>
-<th>Department</th>
-<th>CGPA</th>
-
-</tr>
-
-</thead>
-
-<tbody id="tbody">
-
-</tbody>
-
-</table>
-
+        <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>Roll</th><th>Name</th><th>Age</th><th>Gender</th><th>Department</th><th>CGPA</th></tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+        </table>
+        </div>
+        <div id="alert" class="alert"></div>
+    </div>
 </div>
 
+<script src="/static/js/app.js"></script>
 <script>
+renderNav("view");
+
+let students = [];
+
+function cgpaClass(v) { return v >= 9 ? "high" : (v < 6 ? "low" : ""); }
+
+function draw(list)
+{
+    $("count").textContent = list.length;
+
+    if (list.length === 0)
+    {
+        $("tbody").innerHTML = '<tr><td colspan="6" class="empty">No students found.</td></tr>';
+        return;
+    }
+
+    $("tbody").innerHTML = list.map(s =>
+        "<tr><td>" + esc(s.roll) + "</td><td>" + esc(s.name) + "</td><td>" + esc(s.age) +
+        "</td><td>" + esc(s.gender) + "</td><td>" + esc(s.department) +
+        '</td><td class="cgpa ' + cgpaClass(s.cgpa) + '">' + formatCgpa(s.cgpa) + "</td></tr>"
+    ).join("");
+}
+
+function filterRows()
+{
+    const q = $("search").value.trim().toLowerCase();
+    draw(students.filter(s =>
+        [s.roll, s.name, s.gender, s.department].join(" ").toLowerCase().includes(q)));
+}
 
 async function loadStudents()
 {
-    let response = await fetch("/api/students");
+    const r = await api("/api/students");
+    if (!r.ok || !Array.isArray(r.data)) { showAlert(errorText(r), "error"); return; }
 
-    let students = await response.json();
-
-    let html="";
-
-    for(let s of students)
-    {
-        html+=`
-        <tr>
-            <td>${s.roll}</td>
-            <td>${s.name}</td>
-            <td>${s.age}</td>
-            <td>${s.gender}</td>
-            <td>${s.department}</td>
-            <td>${s.cgpa}</td>
-        </tr>
-        `;
-    }
-
-    document.getElementById("tbody").innerHTML=html;
-
-    document.getElementById("count").innerHTML=students.length;
-}
-
-function searchStudent()
-{
-    let input=document.getElementById("search").value.toLowerCase();
-
-    let rows=document.querySelectorAll("#tbody tr");
-
-    rows.forEach(row=>{
-
-        let text=row.innerText.toLowerCase();
-
-        row.style.display=text.includes(input)?"":"none";
-
-    });
-
+    students = r.data;
+    $("total").textContent = students.length;
+    draw(students);
 }
 
 loadStudents();
-
 </script>
-
 </body>
-
 </html>

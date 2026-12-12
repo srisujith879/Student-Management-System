@@ -1,66 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Management System</title>
-
-    <link rel="stylesheet" href="../static/css/style.css">
+    <title>Login - Student Management System</title>
+    <link rel="stylesheet" href="/static/css/style.css">
 </head>
-
 <body>
-
-<div class="login-container">
-
+<div class="center-page">
     <div class="login-card">
-
+        <div class="logo">🎓</div>
         <h1>Student Management System</h1>
-
         <h3>Admin Login</h3>
 
-        <input id="username" type="text" placeholder="Username">
+        <label for="username">Username</label>
+        <input id="username" type="text" placeholder="Username" autocomplete="username">
+        <label for="password">Password</label>
+        <input id="password" type="password" placeholder="Password" autocomplete="current-password">
 
-        <input id="password" type="password" placeholder="Password">
-
-        <button onclick="login()">Login</button>
-
+        <button id="loginBtn" onclick="login()">Login</button>
+        <div id="alert" class="alert"></div>
     </div>
-
 </div>
 
+<script src="/static/js/app.js"></script>
 <script>
-
 async function login()
 {
-    const response = await fetch("/api/login",
-    {
-        method: "POST",
+    const username = $("username").value.trim();
+    const password = $("password").value;
 
-        headers:
-        {
-            "Content-Type": "application/json"
-        },
+    if (!username || !password) { showAlert("Enter username and password", "error"); return; }
 
-        body: JSON.stringify(
-        {
-            username: document.getElementById("username").value,
-            password: document.getElementById("password").value
-        })
-    });
+    $("loginBtn").disabled = true;
+    const r = await postJson("/api/login", { username: username, password: password });
+    $("loginBtn").disabled = false;
 
-    if(response.status == 200)
-    {
-        window.location.href = "/dashboard";
-    }
-    else
-    {
-        alert("Invalid Username or Password");
-    }
+    if (r.ok) window.location.href = "/dashboard";
+    else showAlert(errorText(r), "error");
 }
 
+document.addEventListener("keydown", e => { if (e.key === "Enter") login(); });
 </script>
-
 </body>
-
 </html>

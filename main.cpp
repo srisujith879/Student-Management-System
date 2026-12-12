@@ -1,4 +1,4 @@
-git status#include <iostream>
+#include <iostream>
 #include <string>
 #include "StudentManager.h"
 #include "LoginManager.h"
@@ -33,7 +33,14 @@ cout << " 6. Reports\n";
 cout << " 7. Exit\n";
 cout << "=========================================================\n";
 cout << "Enter Your Choice : ";
-        cin >> choice;
+        if (!(cin >> choice))
+        {
+            cin.clear();
+            cin.ignore(10000, '\n');
+            cout << "\nInvalid Choice! Please Try Again.\n";
+            choice = 0;
+            continue;
+        }
 
         switch (choice)
         {
@@ -115,10 +122,6 @@ case 6:
 
 case 7:
     manager.saveToFile();
-
-    cout << "\nStudents saved successfully.\n";
-    cout << "Thank You for Using Student Management System!\n";
-    break;
 
     cout << "\nStudents saved successfully.\n";
     cout << "Thank You for Using Student Management System!\n";

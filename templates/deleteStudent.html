@@ -1,97 +1,84 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Delete Student</title>
-
     <link rel="stylesheet" href="/static/css/style.css">
 </head>
-
 <body>
-
-<div class="form-container">
-
+<header id="navbar"></header>
+<div class="page">
     <div class="form-card">
+        <h1>🗑️ Delete Student</h1>
 
-        <h1>Delete Student</h1>
+        <label for="roll">Roll Number</label>
+        <input id="roll" type="number" min="1" placeholder="Enter roll number">
+        <button class="secondary" onclick="loadStudent()">Load Student</button>
 
-        <input id="roll" type="number" placeholder="Enter Roll Number">
-
-        <button onclick="loadStudent()">Load Student</button>
-
-        <br><br>
-
-        <table id="studentTable" style="display:none;width:100%;">
-
-            <tr>
-                <th>Field</th>
-                <th>Value</th>
-            </tr>
-
-            <tr><td>Roll</td><td id="rRoll"></td></tr>
-            <tr><td>Name</td><td id="rName"></td></tr>
-            <tr><td>Age</td><td id="rAge"></td></tr>
-            <tr><td>Gender</td><td id="rGender"></td></tr>
-            <tr><td>Department</td><td id="rDepartment"></td></tr>
-            <tr><td>CGPA</td><td id="rCgpa"></td></tr>
-
-        </table>
-
-        <br>
-
-        <button onclick="deleteStudent()">Delete Student</button>
-
+        <div id="confirmArea" style="display:none">
+            <table class="detail-table">
+                <tbody>
+                    <tr><td>Roll</td><td id="rRoll"></td></tr>
+                    <tr><td>Name</td><td id="rName"></td></tr>
+                    <tr><td>Age</td><td id="rAge"></td></tr>
+                    <tr><td>Gender</td><td id="rGender"></td></tr>
+                    <tr><td>Department</td><td id="rDepartment"></td></tr>
+                    <tr><td>CGPA</td><td id="rCgpa"></td></tr>
+                </tbody>
+            </table>
+            <button class="danger" onclick="deleteStudent()">Delete This Student</button>
+        </div>
+        <div id="alert" class="alert"></div>
     </div>
-
 </div>
 
+<script src="/static/js/app.js"></script>
 <script>
+renderNav("delete");
+
+let loadedRoll = null;
 
 async function loadStudent()
 {
-    let roll=document.getElementById("roll").value;
+    hideAlert();
+    $("confirmArea").style.display = "none";
+    loadedRoll = null;
 
-    let response=await fetch("/api/searchStudent?roll="+roll);
+    const roll = $("roll").value.trim();
+    if (!roll) { showAlert("Enter a roll number", "error"); return; }
 
-    let data=await response.json();
+    const r = await api("/api/searchStudent?roll=" + encodeURIComponent(roll));
+    if (!r.ok) { showAlert(errorText(r), "error"); return; }
 
-    document.getElementById("studentTable").style.display="table";
-
-    document.getElementById("rRoll").innerHTML=data.roll;
-    document.getElementById("rName").innerHTML=data.name;
-    document.getElementById("rAge").innerHTML=data.age;
-    document.getElementById("rGender").innerHTML=data.gender;
-    document.getElementById("rDepartment").innerHTML=data.department;
-    document.getElementById("rCgpa").innerHTML=data.cgpa;
+    const d = r.data;
+    loadedRoll = d.roll;
+    $("rRoll").textContent = d.roll;
+    $("rName").textContent = d.name;
+    $("rAge").textContent = d.age;
+    $("rGender").textContent = d.gender;
+    $("rDepartment").textContent = d.department;
+    $("rCgpa").textContent = formatCgpa(d.cgpa);
+    $("confirmArea").style.display = "block";
 }
 
 async function deleteStudent()
 {
-    if(!confirm("Are you sure you want to delete this student?"))
-        return;
+    if (loadedRoll === null) return;
+    if (!confirm("Are you sure you want to delete this student?")) return;
 
-    let response=await fetch("/api/deleteStudent",{
+    const r = await postJson("/api/deleteStudent", { roll: loadedRoll });
+    showAlert(errorText(r), r.ok ? "success" : "error");
 
-        method:"POST",
-
-        headers:{
-            "Content-Type":"application/json"
-        },
-
-        body:JSON.stringify({
-            roll:Number(document.getElementById("roll").value)
-        })
-
-    });
-
-    alert(await response.text());
-
-    document.getElementById("studentTable").style.display="none";
+    if (r.ok)
+    {
+        $("confirmArea").style.display = "none";
+        $("roll").value = "";
+        loadedRoll = null;
+    }
 }
 
+$("roll").addEventListener("keydown", e => { if (e.key === "Enter") loadStudent(); });
 </script>
-
 </body>
 </html>
