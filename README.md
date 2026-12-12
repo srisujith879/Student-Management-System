@@ -1,87 +1,119 @@
 # 🎓 Student Management System
 
-A modern **Student Management System** built using **C++**, **Crow Framework**, **SQLite**, **HTML**, **CSS**, **JavaScript**, and **CMake**. The application provides a clean web interface for managing student records with secure database storage.
+A full-stack **Student Management System** built with **C++17**, the **Crow** web framework, **SQLite**, and a modern **HTML / CSS / JavaScript** frontend. Admins can log in and manage student records (add, view, search, update, delete) and see live statistics on a reports page.
+
+![Dashboard](images/dashboard.png)
 
 ---
 
+## 🌐 Live Demo
 
-> **Admin Credentials**
-> - Username: admin
-> - Password: admin123
+🚀 **https://student-management-system-vlx0.onrender.com/**
+
+> **Admin login** — Username: `admin` · Password: `admin123`
+>
+> ⏳ Hosted on a free plan, so the first load can take up to a minute while the server wakes up. Data on the free plan may reset when the service restarts.
+
+---
+
+## ✨ Features
 
 ### 👨‍🎓 Student Management
-- ➕ Add Student
-- 📋 View Students
-- 🔍 Search Student
-- ✏️ Update Student
-- 🗑️ Delete Student
+- ➕ **Add** a student (roll number, name, age, gender, department, CGPA)
+- 📋 **View** all students with live search and a record counter
+- 🔍 **Search** a student by roll number
+- ✏️ **Update** an existing student (load first, then edit)
+- 🗑️ **Delete** a student with a details preview and confirmation
 
-### 💾 Database
-- SQLite Database Integration
-- Permanent Data Storage
-- Automatic Table Creation
-- Prepared SQL Statements
-
-### 🌐 Modern Web Interface
-- Responsive Dashboard
-- Professional UI
-- Responsive Forms
-- Search & Update Layout
-- Delete Confirmation
-- Dashboard Navigation
-
-### 📊 Reports
-- Total Students
+### 📊 Reports (live data)
+- Total students
 - Average CGPA
-- Highest / Lowest CGPA
-- Department-wise Statistics
+- Highest and lowest CGPA (with the student's name)
+- Department-wise statistics with bars
+
+### 🛡️ Reliability and Safety
+- Server-side validation (age 16–100, CGPA 0–10, required fields, positive roll number)
+- Clear error messages: duplicate roll number, student not found, invalid input
+- Prepared SQL statements (protection against SQL injection)
+- Output escaping on the frontend (protection against HTML/script injection)
+- Thread-safe database access
+
+### 🎨 Frontend
+- Modern, responsive design (desktop and mobile)
+- Shared navigation bar on every page
+- Inline success and error messages (no browser popups)
+- Enter-key support in forms and CGPA highlighting in the table
 
 ---
 
-# 🛠️ Technologies Used
+## 🛠️ Technologies Used
 
-## Backend
-- C++
-- Crow Framework
-- SQLite3
-- CMake
+| Layer | Technology |
+|---|---|
+| Backend | C++17, Crow framework (REST API) |
+| Database | SQLite3 |
+| Frontend | HTML5, CSS3, vanilla JavaScript |
+| Build | CMake |
+| Deployment | Docker, Render |
 
-## Frontend
-- HTML5
-- CSS3
-- JavaScript
-
-## Programming Concepts
-- Object-Oriented Programming
-- REST API
-- JSON Handling
-- Modular Programming
+**Concepts demonstrated:** Object-Oriented Programming, REST API design, JSON handling, CRUD operations, modular programming, input validation.
 
 ---
 
-# 📂 Project Structure
+## 📸 Screenshots
+
+### Login
+![Login](images/login.png)
+
+### Dashboard
+![Dashboard](images/dashboard.png)
+
+### Add Student
+![Add Student](images/addStudent.png)
+
+### View Students
+![View Students](images/viewStudents.png)
+
+### Search Student
+![Search Student](images/searchStudent.png)
+
+### Update Student
+![Update Student](images/updateStudent.png)
+
+### Delete Student
+![Delete Student](images/deleteStudent.png)
+
+### Reports
+![Reports](images/reports.png)
+
+### Mobile View
+<img src="images/mobile.png" alt="Mobile dashboard" width="300">
+
+---
+
+## 📂 Project Structure
 
 ```
 StudentManagementSystem/
 │
-├── include/
-│   ├── Database.h
-│   ├── LoginManager.h
-│   ├── Person.h
-│   ├── Routes.h
-│   ├── Student.h
-│   └── StudentManager.h
+├── include/                 # Header files
+│   ├── Database.h           # SQLite wrapper + StudentRecord
+│   ├── Routes.h             # Web routes
+│   ├── Person.h             # Base class (console version)
+│   ├── Student.h            # Derived class (console version)
+│   ├── StudentManager.h     # Console student manager
+│   └── LoginManager.h       # Console login
 │
-├── src/
-│   ├── Database.cpp
-│   ├── LoginManager.cpp
+├── src/                     # Source files
+│   ├── web_main.cpp         # Web server entry point
+│   ├── Routes.cpp           # Pages + REST API
+│   ├── Database.cpp         # All SQL operations
 │   ├── Person.cpp
-│   ├── Routes.cpp
 │   ├── Student.cpp
 │   ├── StudentManager.cpp
-│   └── web_main.cpp
+│   └── LoginManager.cpp
 │
-├── templates/
+├── templates/               # HTML pages
 │   ├── login.html
 │   ├── dashboard.html
 │   ├── addStudent.html
@@ -92,108 +124,101 @@ StudentManagementSystem/
 │   └── reports.html
 │
 ├── static/
-│   ├── css/
-│   │   └── style.css
-│   └── js/
-│       └── app.js   (shared helpers + navigation bar)
+│   ├── css/style.css        # Shared styles
+│   └── js/app.js            # Shared helpers + navigation bar
 │
-├── students.db
+├── external/Crow/           # Crow framework (local copy)
+├── images/                  # README screenshots
+├── main.cpp                 # Optional console version
+├── students.db              # SQLite database
+├── Dockerfile               # Container build (used by Render)
 ├── CMakeLists.txt
 └── README.md
 ```
 
 ---
 
-# 🏗️ System Architecture
+## 🏗️ System Architecture
 
 ```
-Browser
-      │
-      ▼
-HTML • CSS • JavaScript
-      │
-      ▼
-Crow Framework (C++)
-      │
-      ▼
-Database Layer
-      │
-      ▼
-SQLite Database
+Browser (HTML • CSS • JavaScript)
+        │   fetch() JSON requests
+        ▼
+Crow Web Server (C++)  ── Routes.cpp
+        │
+        ▼
+Database Layer  ── Database.cpp
+        │
+        ▼
+SQLite  ── students.db
 ```
 
 ---
 
-# 📚 OOP Concepts Used
+## 🔌 REST API
 
-### ✅ Encapsulation
-- Database Class
-- Student Class
-- LoginManager
-- StudentManager
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/login` | Admin login |
+| GET | `/api/students` | List all students |
+| GET | `/api/searchStudent?roll=<n>` | Get one student |
+| POST | `/api/addStudent` | Add a student |
+| POST | `/api/updateStudent` | Update a student |
+| POST | `/api/deleteStudent` | Delete a student |
+| GET | `/api/reports` | Statistics for the reports page |
 
-### ✅ Inheritance
-- `Student` inherits from `Person`
-
-### ✅ Abstraction
-- Database operations are hidden inside the Database class.
-
-### ✅ Polymorphism
-- Virtual destructor in the Person class.
-
-### ✅ Modular Programming
-- Separate Header Files
-- Separate Source Files
-- Dedicated Route Management
+All responses are JSON. Errors use proper status codes (`400` invalid input, `401` wrong login, `404` not found, `409` duplicate roll number).
 
 ---
 
-# 💾 Student Information
+## 🚀 Build and Run
 
-Each student record contains:
+### Requirements
+- A C++17 compiler, **CMake**, **SQLite3** and **Asio**
 
-- Roll Number
-- Name
-- Age
-- Gender
-- Department
-- CGPA
-
----
-
-# 🚀 How to Build
-
+**macOS**
 ```bash
-mkdir build
-
-cd build
-
-cmake ..
-
-cmake --build .
+brew install cmake asio
 ```
 
----
-
-# ▶️ Run
-
+**Ubuntu / Debian**
 ```bash
-./StudentManagementSystem
+sudo apt install build-essential cmake libsqlite3-dev libasio-dev
 ```
 
-It works from the project folder **or** from `build/` (it finds `templates/` and `static/` itself, and keeps `students.db` in the project folder).
-Requires `libsqlite3-dev` and `libasio-dev` (Ubuntu: `sudo apt install build-essential cmake libsqlite3-dev libasio-dev`).
-An optional console version is also built as `./StudentConsole`.
-
-Open your browser:
-
+### Build
+```bash
+cmake -S . -B build
+cmake --build build -j4
 ```
-http://localhost:18080
+
+### Run
+```bash
+./build/StudentManagementSystem
+```
+
+Open **http://localhost:18080** and log in with `admin` / `admin123`.
+
+- The program finds `templates/` and `static/` by itself, so it can be started from the project folder or from `build/`.
+- Use another port with `PORT=8080 ./build/StudentManagementSystem`.
+- Rebuilding is only needed after C++ changes. HTML, CSS and JS changes just need a browser refresh.
+
+### Console version (optional)
+A text-menu version is also built:
+```bash
+./build/StudentConsole
+```
+Run it from the project folder.
+
+### Docker
+```bash
+docker build -t student-management-system .
+docker run -p 18080:18080 student-management-system
 ```
 
 ---
 
-# 🔑 Default Login
+## 🔑 Default Login
 
 | Username | Password |
 |----------|----------|
@@ -201,118 +226,43 @@ http://localhost:18080
 
 ---
 
-# 🎥 Project Demo
-
-Watch the complete demonstration of the **Student Management System** on LinkedIn.
+## 🎥 Project Demo
 
 [![Watch Project Demo](images/demo.png)](https://www.linkedin.com/posts/batchu-sri-sujith-46a6b0341_excited-to-share-a-demo-of-my-student-management-ugcPost-7477770582571270144-zMiL/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFW11ZIBfnFIHVe4rt_mBmr9LMnVsH8uIYk)
 
-> 💡 **Click the image above to watch the complete project demo.**
-
-### Demo Highlights
-
-- 🔐 Admin Login
-- ➕ Add Student
-- 📋 View Students
-- 🔍 Search Student
-- ✏️ Update Student
-- 🗑️ Delete Student
-- 💾 SQLite Database Integration
-- 🌐 Responsive Web Interface
+> 💡 Click the image above to watch the project demo on LinkedIn.
 
 ---
 
-# 📸 Screenshots
+## 📚 OOP Concepts Used
 
-# 📸 Screenshots
-
-## Login Page
-
-![Login](images/login.png)
-
----
-
-## Dashboard
-
-![Dashboard](images/dashboard.png)
+- **Encapsulation** – `Database`, `Student`, `LoginManager`, `StudentManager`
+- **Inheritance** – `Student` inherits from `Person`
+- **Abstraction** – SQL details are hidden inside the `Database` class
+- **Polymorphism** – virtual destructor in `Person`
+- **Modular programming** – separate headers, sources and routes
 
 ---
 
-## Add Student
+## 🔮 Future Improvements
 
-![Add Student](images/addStudent.png)
-
----
-
-## View Students
-
-![View Students](images/viewStudents.png)
-
----
-
-## Search Student
-
-![Search Student](images/searchStudent.png)
+- Session-based authentication and hashed passwords
+- Persistent cloud database for hosting
+- Export to CSV / PDF
+- Pagination and advanced filters
+- Attendance and department management
+- Student image upload
 
 ---
 
-## Update Student
-
-![Update Student](images/updateStudent.png)
-
----
-
-## Delete Student
-
-![Delete Student](images/deleteStudent.png)
-
----
-
-# 🎯 Learning Outcomes
-
-This project demonstrates:
-
-- Object-Oriented Programming
-- C++ Web Development
-- Crow Framework
-- SQLite Database
-- REST API Development
-- CRUD Operations
-- HTML
-- CSS
-- JavaScript
-- CMake Build System
-- Responsive UI Design
-- Database Connectivity
-- MVC-style Project Structure
-
----
-
-# 🔮 Future Improvements
-
-- Session-Based Authentication
-- Dashboard Analytics
-- Student Image Upload
-- Attendance Management
-- Department Management
-- Export to CSV/PDF
-- Pagination
-- Search Filters
-- Role-Based Access
-
----
-
-# 👨‍💻 Author
+## 👨‍💻 Author
 
 **Sujith Batchu**
-
 B.Tech – Computer Science & Engineering
-
 National Institute of Technology Silchar
 
 ---
 
-# 📄 License
+## 📄 License
 
-This project is developed for educational and learning purposes.
 This project is developed for educational and learning purposes.
